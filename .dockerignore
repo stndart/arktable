@@ -1,0 +1,7 @@
+.git
+.vs
+node_modules
+.env
+uploads
+data/profiles
+data/users.json

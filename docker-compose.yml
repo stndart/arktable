@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  arktable:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      # Required
+      JWT_SECRET: "${JWT_SECRET:-change-me}"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-change-me}"
+      # App settings
+      PORT: "3000"
+      BASE_URL: "${BASE_URL:-http://localhost:3000}"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+
+    # Add networks, extra env vars, etc. here:
+    # networks:
+    #   - default
+
+# networks:
+#   default:
+#     name: arktable-net
