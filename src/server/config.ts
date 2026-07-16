@@ -1,7 +1,12 @@
 import path from 'node:path';
+import fs from 'node:fs';
 import { config as loadEnv } from 'dotenv';
 
 loadEnv();
+const systemEnv = '/etc/arktable/config.env';
+if (fs.existsSync(systemEnv)) {
+  loadEnv({ path: systemEnv, override: true });
+}
 
 function normalizeBasePath(raw: string | undefined): string {
   if (!raw || raw === '/') return '';

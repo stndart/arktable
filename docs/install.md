@@ -31,10 +31,10 @@ Config lives in `/etc/arktable/config.env`. Edit + `systemctl restart arktable` 
 
 Shared prompts (all modes): listen port, bind host, **base path** (`/` or `/arktable`), public origin, data dir, session secret, obscure admin path/token, optional daily backup sync, optional Authelia OIDC.
 
-OIDC redirect to add in Authelia:
+Install prints the exact Authelia `redirect_uri` and full admin URL/token at the end. Shape:
 
 `{PUBLIC_ORIGIN}{BASE_PATH}/auth/callback`  
-(example root: `https://morad.uk/auth/callback`; subpath: `https://api.morad.uk/arktable/auth/callback`)
+(examples: `https://morad.uk/auth/callback`, `https://api.morad.uk/arktable/auth/callback`)
 
 ---
 
@@ -185,6 +185,6 @@ Useful flags on `install.sh`:
 1. `systemctl status arktable` — running.
 2. `curl -I https://<your-host>/` (or `/arktable/`) — 200 from the app.
 3. Authelia: redirect URI matches `PUBLIC_ORIGIN` + `BASE_PATH`.
-4. Admin URL printed at end of install (`…/{ADMIN_PATH}?token=…`); token is in `config.env`.
+4. Admin URL + token are printed in full at end of install (also in `config.env`).
 5. Import data (see top).
 6. Optional: turn on backup sync and confirm one nightly run.

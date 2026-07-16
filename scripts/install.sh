@@ -211,13 +211,13 @@ if [[ "$OIDC_ENABLED" == "true" ]]; then
   if [[ "$OIDC_PUBLIC_CLIENT" != "true" ]]; then
     OIDC_CLIENT_SECRET="$(ask_secret 'OIDC client secret' '' OIDC_CLIENT_SECRET)"
   fi
-  BP="$BASE_PATH"
-  [[ "$BP" == "/" ]] && BP=""
-  echo
-  echo "Add this redirect URI to Authelia:"
-  echo "  ${PUBLIC_ORIGIN}${BP}/auth/callback"
-  echo
 fi
+
+# Public URL prefix (empty when BASE_PATH=/)
+BP_DISP=""
+[[ "$BASE_PATH" != "/" ]] && BP_DISP="$BASE_PATH"
+OIDC_REDIRECT_URI="${PUBLIC_ORIGIN}${BP_DISP}/auth/callback"
+ADMIN_URL="${PUBLIC_ORIGIN}${BP_DISP}/${ADMIN_PATH}?token=${ADMIN_TOKEN}"
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$INSTALL_DIR" "$CONFIG_DIR" "$DATA_DIR"
@@ -814,11 +814,16 @@ fi
 
 echo
 echo "Done${DRY_RUN:+ (dry-run)}."
-echo "  Config: $CONFIG_DIR/config.env  (edit BASE_PATH etc, then: systemctl restart arktable)"
-BP_DISP=""; [[ "$BASE_PATH" != "/" ]] && BP_DISP="$BASE_PATH"
-echo "  Admin:  ${PUBLIC_ORIGIN}${BP_DISP}/${ADMIN_PATH}?token=…"
+echo "  Config:     $CONFIG_DIR/config.env  (edit + systemctl restart arktable)"
+echo "  Admin URL:  $ADMIN_URL"
+echo "  Admin path: ${ADMIN_PATH}"
+echo "  Admin token: ${ADMIN_TOKEN}"
+if [[ "$OIDC_ENABLED" == "true" ]]; then
+  echo "  Authelia redirect_uri (add to client redirect_uris):"
+  echo "    $OIDC_REDIRECT_URI"
+fi
 if [[ "$DRY_RUN" -eq 0 ]]; then
-  echo "  Import: cd $INSTALL_DIR && sudo -u $SERVICE_USER npm run import -- /path/to/arktable-data"
+  echo "  Import:     cd $INSTALL_DIR && sudo -u $SERVICE_USER npm run import -- /path/to/arktable-data"
 else
-  echo "  Staging: $OUT_DIR"
+  echo "  Staging:    $OUT_DIR"
 fi
