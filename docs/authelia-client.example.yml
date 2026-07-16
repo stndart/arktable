@@ -1,0 +1,22 @@
+# Example Authelia OIDC client for Arktable (public + PKCE)
+identity_providers:
+  oidc:
+    clients:
+      - client_id: arktables
+        client_secret: ""
+        public: true
+        authorization_policy: one_factor
+        redirect_uris:
+          - https://your-domain.example/auth/callback
+          - https://your-domain.example/arktable/auth/callback
+          - http://localhost:3000/auth/callback
+        scopes:
+          - openid
+          - profile
+          - email
+        response_types:
+          - code
+        grant_types:
+          - authorization_code
+        pkce_challenge_method: S256
+        token_endpoint_auth_method: none

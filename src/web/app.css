@@ -1,0 +1,110 @@
+:root {
+  --bg0: #0e1419;
+  --bg1: #161f28;
+  --bg2: #1e2a36;
+  --line: #2a3a4a;
+  --text: #e8eef4;
+  --muted: #8fa3b5;
+  --accent: #3ecfb2;
+  --accent-dim: #2a9a86;
+  --danger: #e85d5d;
+  --warn: #e6b84d;
+  --card-size: 80px;
+  --radius: 6px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg0);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, #1a3a42 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, #1a2840 0%, transparent 50%),
+    var(--bg0);
+}
+
+h1, h2, .brand {
+  font-family: Outfit, 'IBM Plex Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+button, .btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.75rem;
+}
+
+button:hover, .btn:hover { border-color: var(--accent-dim); }
+button.primary {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: #04120f;
+  font-weight: 600;
+}
+button.ghost { background: transparent; }
+button.danger { border-color: var(--danger); color: var(--danger); }
+button.active {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+input, select {
+  font: inherit;
+  background: var(--bg1);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.6rem;
+}
+
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(4, 10, 14, 0.72);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 1rem;
+}
+.modal {
+  background: var(--bg1);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: min(420px, 100%);
+  padding: 1.25rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+}
+
+.toast {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  z-index: 60;
+}
+.toast.error { border-color: var(--danger); }
+.toast.ok { border-color: var(--accent); }
+
+/* Phone: ≥4 columns on ~360px */
+@media (max-width: 479px) {
+  :root { --card-size: calc((100vw - 2.5rem - 1.95rem) / 4); }
+}
+@media (min-width: 480px) and (max-width: 899px) {
+  :root { --card-size: 100px; }
+}
+@media (min-width: 900px) {
+  :root { --card-size: 138px; } /* ~80% of previous 172 */
+}
+@media (min-width: 1200px) {
+  :root { --card-size: 172px; } /* ~80% of previous 215 */
+}

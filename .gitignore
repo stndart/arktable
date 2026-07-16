@@ -1,0 +1,42 @@
+# Dependencies & build
+node_modules/
+dist/
+
+# Runtime / local data
+data/
+data-e2e/
+data-e2e-bp/
+backup-data/
+uploads/
+*.sqlite
+*.sqlite-*
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+
+# Nested checkouts (reference / import sources — not part of this app)
+arktable/
+arktable-data/
+
+# Tests & tooling junk
+playwright-report/
+test-results/
+dirlist.txt
+scripts/oidc_debug.mjs
+scripts/smoke_check.mjs
+scripts/_smoke_check.mjs
+scripts/smoke-out.txt
+scripts/oidc-test-out.txt
+scripts/*.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
