@@ -19,7 +19,7 @@ uploads/
 .env.local
 .env.*.local
 
-# Nested checkouts (reference / import sources — not part of this app)
+# Nested checkouts (reference / import sources - not part of this app)
 arktable/
 arktable-data/
 
