@@ -22,6 +22,7 @@ uploads/
 # Nested checkouts (reference / import sources - not part of this app)
 arktable/
 arktable-data/
+nginx-tests/
 
 # Tests & tooling junk
 playwright-report/
@@ -40,3 +41,4 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+.dry-tmp/

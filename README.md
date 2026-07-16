@@ -40,10 +40,15 @@ Redirect URI: `{PUBLIC_ORIGIN}{BASE_PATH}/auth/callback`
 
 ## Install (Ubuntu 22.04)
 
+See **[docs/install.md](docs/install.md)** for all modes (http, nginx-bundle, certbot, integration) and the nlps / mops / mskps nginx layouts.
+
 ```bash
-sudo ./scripts/install.sh http
+sudo ./scripts/install.sh nginx-integration   # typical: existing nginx + certs
 # modes: http | nginx-bundle | nginx-certbot-bundle | nginx-integration | nginx-certbot-integration
-sudo ./scripts/install-backup.sh   # hidden backup host
+sudo ./scripts/install-backup.sh              # hidden backup host
+
+# dry-run against dumped nginx trees:
+./scripts/dry-run-nginx-tests.sh
 ```
 
 ## Backup sync
