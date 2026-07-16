@@ -7,12 +7,12 @@ git clone <repo> && cd arktables
 sudo ./scripts/install.sh <mode>
 ```
 
-After install, import characters / users once:
+After install, import characters / users once (as the `arktable` user, from a path it can read):
 
 ```bash
-cd /opt/arktable
-sudo -u arktable npm run import -- /path/to/arktable-data
-# or: sudo -u arktable npm run import -- --git git@github.com:stndart/arktable-data.git
+sudo cp -a /path/to/arktable-data /tmp/arktable-data
+sudo chown -R arktable:arktable /tmp/arktable-data
+cd /opt/arktable && sudo -u arktable npm run import -- /tmp/arktable-data
 ```
 
 Config lives in `/etc/arktable/config.env`. Edit + `systemctl restart arktable` to change port, `BASE_PATH`, OIDC, backup, etc.

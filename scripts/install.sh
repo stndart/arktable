@@ -127,7 +127,8 @@ ask_secret() {
     return
   fi
   read -r -s -p "$prompt${default:+ [$default]}: " val || true
-  echo
+  # Newline after silent prompt must go to stderr — stdout is captured by $()
+  echo >&2
   echo "${val:-$default}"
 }
 

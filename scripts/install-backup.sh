@@ -6,7 +6,7 @@ CONFIG_DIR="/etc/arktable-backup"
 SERVICE_USER="${SERVICE_USER:-arktable}"
 
 ask() { local p="$1" d="${2:-}"; local v; read -r -p "$p${d:+ [$d]}: " v || true; echo "${v:-$d}"; }
-ask_secret() { local p="$1" d="${2:-}"; local v; read -r -s -p "$p${d:+ [$d]}: " v || true; echo; echo "${v:-$d}"; }
+ask_secret() { local p="$1" d="${2:-}"; local v; read -r -s -p "$p${d:+ [$d]}: " v || true; echo >&2; echo "${v:-$d}"; }
 
 echo "==> Arktable backup server install"
 apt-get update -y

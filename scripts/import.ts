@@ -36,6 +36,9 @@ if (args.includes('--git')) {
 if (!dataRoot || !fs.existsSync(dataRoot)) {
   console.error('Usage: npm run import -- <path-to-arktable-data>');
   console.error('   or: npm run import -- --git <repo-url>');
+  if (dataRoot) {
+    console.error(`Path not found or not readable by this user: ${dataRoot}`);
+  }
   process.exit(1);
 }
 
